@@ -3,179 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GCP $300 Credits | Cloud-Node Premium</title>
+    <title>GCP Premium Cloud Accounts | $300 Credits</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --g-blue: #4285F4;
-            --g-red: #EA4335;
-            --g-yellow: #FBBC05;
-            --g-green: #34A853;
-            --dark-surface: #0f111a;
-            --glass: rgba(255, 255, 255, 0.05);
-            --primary-grad: linear-gradient(90deg, #4285F4, #34A853);
+            --primary: #4285F4;
+            --success: #34A853;
+            --warning: #FBBC05;
+            --danger: #EA4335;
+            --dark: #060910;
+            --card: #111827;
+            --text-gray: #9ca3af;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--dark); color: #fff; line-height: 1.6; overflow-x: hidden; }
         
-        body { 
-            background-color: var(--dark-surface); 
-            color: #ffffff; 
-            overflow-x: hidden;
-        }
+        /* --- Utilities --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { padding: 15px 35px; border-radius: 12px; text-decoration: none; font-weight: 700; display: inline-block; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-blue { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(66, 133, 244, 0.3); }
+        .btn-outline { border: 2px solid rgba(255,255,255,0.1); color: white; }
+        .section-padding { padding: 100px 0; }
+        .center { text-align: center; }
 
-        /* --- Animated Mesh Gradient --- */
-        .mesh {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(at 0% 0%, rgba(66, 133, 244, 0.15) 0px, transparent 50%),
-                        radial-gradient(at 100% 100%, rgba(52, 168, 83, 0.15) 0px, transparent 50%);
-            z-index: -1;
-        }
+        /* --- Navigation --- */
+        nav { padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,0.05); sticky: top; background: rgba(6, 9, 16, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
 
-        nav {
-            padding: 20px 8%; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(15, 17, 26, 0.8);
-            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
-        }
+        /* --- Hero --- */
+        .hero { padding: 120px 0 80px; position: relative; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px; }
+        .hero p { font-size: 1.25rem; color: var(--text-gray); margin-bottom: 40px; }
 
-        .logo { font-size: 1.6rem; font-weight: 900; letter-spacing: -1px; }
-        .logo span { color: var(--g-blue); }
+        /* --- Image Text Section --- */
+        .img-text-row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 100px; }
+        .img-text-row.reverse { direction: rtl; }
+        .img-text-row.reverse div { direction: ltr; }
+        .img-wrap img { width: 100%; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); }
 
-        .stock-tag {
-            background: rgba(52, 168, 83, 0.2); color: var(--g-green);
-            padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
-        }
+        /* --- Features --- */
+        .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .feat-card { background: var(--card); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); }
+        .feat-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
 
-        /* --- Hero Section --- */
-        .hero { padding: 80px 8%; display: flex; align-items: center; gap: 50px; }
-        .hero-text { flex: 1.2; }
-        .hero-card { flex: 1; background: var(--glass); border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+        /* --- Pricing Section --- */
+        .price-box { background: linear-gradient(145deg, #1f2937, #111827); padding: 60px; border-radius: 32px; border: 2px solid var(--primary); text-align: center; max-width: 600px; margin: 0 auto; }
+        .price-box .amount { font-size: 5rem; font-weight: 800; margin: 20px 0; }
+        .price-box .amount span { font-size: 1.5rem; opacity: 0.5; }
 
-        .hero h1 { font-size: 4rem; line-height: 1; margin-bottom: 25px; }
-        .hero p { font-size: 1.2rem; color: #a0aec0; margin-bottom: 30px; }
+        /* --- Policy Section --- */
+        .policy-container { background: rgba(255,255,255,0.02); padding: 60px; border-radius: 24px; margin-top: 50px; font-size: 0.95rem; color: var(--text-gray); max-height: 400px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.05); }
+        .policy-container h4 { color: #fff; margin: 20px 0 10px; }
 
-        /* --- Pricing Table --- */
-        .price-display { margin-bottom: 30px; }
-        .old-price { text-decoration: line-through; color: #718096; font-size: 1.5rem; }
-        .new-price { font-size: 4.5rem; font-weight: 900; color: #fff; display: block; }
-        .credit-label { background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; font-size: 1.2rem; }
-
-        /* --- Buttons --- */
-        .btn {
-            display: block; width: 100%; padding: 20px; border-radius: 15px;
-            text-align: center; font-weight: 800; text-decoration: none; font-size: 1.2rem;
-            transition: 0.3s; margin-bottom: 15px;
-        }
-        .btn-buy { background: var(--g-blue); color: white; box-shadow: 0 10px 20px rgba(66, 133, 244, 0.3); }
-        .btn-buy:hover { transform: translateY(-5px); background: #3367d6; }
-        .btn-wa { background: transparent; border: 2px solid #25d366; color: #25d366; }
-        .btn-wa:hover { background: #25d366; color: white; }
-
-        /* --- Service Sections --- */
-        .section-title { text-align: center; padding: 60px 8% 20px; font-size: 2.5rem; }
-        
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 40px 8%; }
-        .feat-card { background: var(--glass); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
-        .feat-card i { font-size: 2rem; margin-bottom: 20px; display: block; }
-
-        .delivery-banner {
-            background: linear-gradient(45deg, #1a202c, #2d3748); padding: 40px 8%;
-            text-align: center; margin: 40px 8%; border-radius: 30px; border: 1px solid var(--g-blue);
-        }
-
-        .payment-strip {
-            display: flex; justify-content: center; gap: 30px; padding: 40px;
-            flex-wrap: wrap; opacity: 0.5; font-size: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        /* --- Footer --- */
-        footer { padding: 60px 8%; text-align: center; background: #080a10; }
+        /* --- WhatsApp Floating --- */
+        .wa-float { position: fixed; bottom: 40px; right: 40px; background: #25d366; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; z-index: 1000; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); text-decoration: none; transition: 0.3s; }
+        .wa-float:hover { transform: scale(1.1); }
 
         @media (max-width: 968px) {
-            .hero { flex-direction: column; text-align: center; }
-            .hero h1 { font-size: 2.8rem; }
+            .hero-grid, .img-text-row, .feat-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+            .img-text-row { gap: 40px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="mesh"></div>
+    <a href="https://wa.me/YOUR_NUMBER" class="wa-float"><i class="fab fa-whatsapp"></i></a>
 
     <nav>
-        <div class="logo">CLOUD<span>NODE</span></div>
-        <div class="stock-tag"><i class="fas fa-circle" style="font-size: 8px; vertical-align: middle;"></i> 14 ACCOUNTS IN STOCK</div>
-    </nav>
-
-    <section class="hero">
-        <div class="hero-text">
-            <span style="color: var(--g-blue); font-weight: 700; letter-spacing: 3px; text-transform: uppercase;">Enterprise Solutions</span>
-            <h1>High-Performance <br>GCP Accounts.</h1>
-            <p>Skip the verification struggle. Get immediate access to a fully verified Google Cloud Console with a pre-loaded $300 balance for all your dev needs.</p>
-            
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;">
-                    <i class="fas fa-microchip" style="color: var(--g-yellow);"></i> 8+ vCPU Quota
-                </div>
-                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;">
-                    <i class="fas fa-globe" style="color: var(--g-cyan);"></i> All Regions
-                </div>
+        <div class="container nav-content">
+            <div class="logo">CLOUD.MASTER</div>
+            <div class="nav-links">
+                <a href="#buy" class="btn btn-blue" style="padding: 10px 25px;">Buy Account</a>
             </div>
         </div>
+    </nav>
 
-        <div class="hero-card">
-            <div class="price-display">
-                <span class="credit-label">$300 CREDIT BALANCE</span>
-                <span class="old-price">$89.00</span>
-                <span class="new-price">$35</span>
-                <p style="color: var(--g-green); font-weight: 600;">Full Verification Included</p>
+    <section class="hero container">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <span style="color: var(--success); font-weight: 700;">● INSTANT STOCK AVAILABLE</span>
+                <h1>Verified GCP Accounts with $300 Credits.</h1>
+                <p>Empower your developers, host your RDPs, and test your applications on the world's most reliable cloud infrastructure for just a fraction of the cost.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#buy" class="btn btn-blue">Get Started Now</a>
+                    <a href="#details" class="btn btn-outline">Learn More</a>
+                </div>
             </div>
-
-            <a href="YOUR_PAYMENT_LINK" class="btn btn-buy">BUY ACCOUNT NOW</a>
-            <a href="https://wa.me/YOUR_PHONE" class="btn btn-wa"><i class="fab fa-whatsapp"></i> INQUIRE ON WHATSAPP</a>
-
-            <div style="margin-top: 20px; font-size: 0.85rem; text-align: center; color: #718096;">
-                <i class="fas fa-shield-check"></i> 48-Hour Replacement Warranty
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Cloud Servers">
             </div>
         </div>
     </section>
 
-    <div class="delivery-banner">
-        <h2>🚀 Instant Delivery via Email & WhatsApp</h2>
-        <p style="margin-top: 10px; opacity: 0.8;">Our automated system triggers your login credentials as soon as the transaction is confirmed.</p>
-    </div>
-
-    <h2 class="section-title">Why Professionals Choose Us</h2>
-    <div class="grid">
-        <div class="feat-card">
-            <i class="fas fa-user-check" style="color: var(--g-blue);"></i>
-            <h3>Fully Verified</h3>
-            <p>Accounts are created with unique, high-quality billing methods to ensure maximum longevity.</p>
+    <section class="section-padding container" id="details">
+        <div class="center" style="margin-bottom: 80px;">
+            <h2 style="font-size: 2.5rem;">The Ultimate Hosting Solution</h2>
+            <p style="color: var(--text-gray);">Everything you need to scale your project instantly.</p>
         </div>
-        <div class="feat-card">
-            <i class="fas fa-server" style="color: var(--g-green);"></i>
-            <h3>RDP & Mining Ready</h3>
-            <p>Compute Engine is ready to go. Perfect for Windows RDP, Linux servers, or node hosting.</p>
-        </div>
-        <div class="feat-card">
-            <i class="fas fa-headset" style="color: var(--g-yellow);"></i>
-            <h3>Expert Support</h3>
-            <p>Facing a login issue? Our team is available on WhatsApp 24/7 to help you troubleshoot.</p>
-        </div>
-    </div>
 
-    <div class="payment-strip">
-        <i class="fab fa-cc-visa"></i>
-        <i class="fab fa-cc-mastercard"></i>
-        <i class="fab fa-cc-paypal"></i>
-        <i class="fab fa-bitcoin"></i>
-        <i class="fab fa-ethereum"></i>
-        <i class="fas fa-wallet"></i>
-    </div>
+        <div class="img-text-row">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80" alt="Tech Dashboard">
+            </div>
+            <div>
+                <h3>Premium Infrastructure Access</h3>
+                <p style="margin: 20px 0; color: var(--text-gray);">Our accounts are pre-verified with high-quality, real billing methods. This ensures that your $300 credit is stable and ready for high-demand tasks like machine learning, database management, and global application hosting.</p>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Access to all Global Regions</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> High-Speed Networking Enabled</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Pre-loaded Billing Profile</li>
+                </ul>
+            </div>
+        </div>
 
-    <footer>
-        <p>&copy; 2026 CloudNode Premium Services. Secure. Instant. Reliable.</p>
-        <p style="margin-top: 15px; font-size: 0.75rem; opacity: 0.4;">Google Cloud and the GCP logo are trademarks of Google LLC. This service is an independent reseller.</p>
+        <div class="img-text-row reverse">
+            <div class="img-wrap">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Secure Access">
+            </div>
+            <div>
+                <h3>Security & Longevity</h3>
+                <p style="margin: 20px 0; color: var(--text-gray);">We prioritize account safety. Every account we deliver is unique and has been warmed up to prevent instant suspensions, allowing you to focus on your work instead of worrying about account status.</p>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> 100% Private - You own the data</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Full Replacement Warranty</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Instant Delivery 24/7</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: rgba(255,255,255,0.02);" id="buy">
+        <div class="container">
+            <div class="price-box">
+                <h3 style="color: var(--primary);">LIMITED TIME OFFER</h3>
+                <div class="amount"><span>$</span>35</div>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Includes $300 GCP Credit Balance</p>
+                
+                <ul style="list-style: none; text-align: left; margin-bottom: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+                    <li style="margin-bottom: 15px;"><i class="fas fa-bolt" style="color: var(--warning);"></i> <strong>Instant Delivery:</strong> Email & WhatsApp</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-user-shield" style="color: var(--success);"></i> <strong>Full Verification:</strong> No CC required</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-clock" style="color: var(--primary);"></i> <strong>Validity:</strong> 60-90 Days Trial</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-life-ring" style="color: var(--danger);"></i> <strong>Support:</strong> 24/7 Priority WhatsApp</li>
+                </ul>
+
+                <a href="YOUR_LINK" class="btn btn-blue" style="width: 100%; font-size: 1.2rem;">BUY ACCOUNT NOW</a>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.6;">Accepted: Crypto, PayPal, Cards, Local Bank</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container">
+        <div class="center">
+            <h2>Our Service Policies</h2>
+            <p style="color: var(--text-gray);">Please read our terms before purchasing.</p>
+        </div>
+
+        <div class="policy-container">
+            <h4>1. Terms of Service</h4>
+            <p>By purchasing a GCP account from Cloud.Master, you agree to use the services for legitimate developmental or educational purposes. We are not responsible for how the account is used after delivery.</p>
+
+            <h4>2. Delivery Policy</h4>
+            <p>Our delivery is automated. Upon successful payment, account credentials (Email, Password, and Backup Codes) will be sent to your registered email and provided WhatsApp number within 1-5 minutes.</p>
+
+            <h4>3. Replacement & Refund Policy</h4>
+            <p>We offer a 48-hour replacement warranty. If your account is suspended within 48 hours without any violation of Google's Acceptable Use Policy (e.g., phishing, spamming, illegal content), we will provide a new account for free. No refunds are provided once the $300 credit has been partially used.</p>
+
+            <h4>4. Payment Policy</h4>
+            <p>We accept all major payment methods. In case of cryptocurrency payments, account delivery occurs after 1 network confirmation.</p>
+
+            <h4>5. Privacy Policy</h4>
+            <p>Your personal details used during checkout are encrypted and never shared with third parties. We do not store your credit card information.</p>
+        </div>
+    </section>
+
+    <section class="section-padding container">
+        <div class="center" style="margin-bottom: 50px;">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="feat-grid">
+            <div class="feat-card">
+                <h4>Is it safe?</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: var(--text-gray);">Yes, our accounts are created using high-trust methods to ensure they stay active for the full credit duration.</p>
+            </div>
+            <div class="feat-card">
+                <h4>Can I run RDP?</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: var(--text-gray);">Absolutely. These accounts support Compute Engine, allowing you to create high-spec Windows/Linux instances.</p>
+            </div>
+            <div class="feat-card">
+                <h4>What if I need help?</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: var(--text-gray);">Our WhatsApp support team is available 24/7 to help you with login or setup questions.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.05); background: #04060b;">
+        <div class="container center">
+            <div class="logo" style="margin-bottom: 20px;">CLOUD.MASTER</div>
+            <p style="opacity: 0.5; font-size: 0.8rem;">Disclaimer: We are an independent service provider. Google Cloud is a trademark of Google LLC.</p>
+            <p style="margin-top: 10px;">&copy; 2026 Cloud.Master - Your Gateway to the Cloud.</p>
+        </div>
     </footer>
 
 </body>
